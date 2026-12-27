@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Browsing Protection",
+  "version": "0.1.0",
+  "description": "Privacy-first, on-device AI protection against porn, gambling, and ads.",
+  "minimum_chrome_version": "116",
+  "permissions": ["declarativeNetRequest", "storage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "src/ui/popup/index.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "options_page": "src/ui/options/index.html",
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "porn", "enabled": true, "path": "rules/porn.json" },
+      { "id": "gambling", "enabled": true, "path": "rules/gambling.json" },
+      { "id": "ads", "enabled": true, "path": "rules/ads.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content/blur.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["src/ui/blocked/index.html"], "matches": ["<all_urls>"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
