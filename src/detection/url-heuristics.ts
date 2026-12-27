@@ -1,4 +1,4 @@
-import type { ContentCategory } from "../src/shared/types";
+import type { ContentCategory } from "../shared/types";
 
 const HOST_PATTERNS: Record<ContentCategory, RegExp[]> = {
   gambling: [/(slot|togel|toto|casino|gacor|maxwin)\d*/, /(^|[.-])(judi|bet)([.-]|\d)/, /(poker|bandar)(qq|online|\d)/],
