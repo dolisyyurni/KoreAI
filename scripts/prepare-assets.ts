@@ -14,4 +14,4 @@ mkdirSync("public/ort", { recursive: true });
 for (const f of ["ort-wasm-simd-threaded.asyncify.mjs", "ort-wasm-simd-threaded.asyncify.wasm"]) {
   copyFileSync(`node_modules/onnxruntime-web/dist/${f}`, `public/ort/${f}`);
 }
-console.log("Aset siap: model gambar dan runtime WASM.");
+console.log("Assets ready: image model and WASM runtime.");

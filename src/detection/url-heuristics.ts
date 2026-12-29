@@ -1,13 +1,20 @@
 import type { ContentCategory } from "../shared/types";
 
 const HOST_PATTERNS: Record<ContentCategory, RegExp[]> = {
-  gambling: [/(slot|togel|toto|casino|gacor|maxwin)\d*/, /(^|[.-])(judi|bet)([.-]|\d)/, /(poker|bandar)(qq|online|\d)/],
-  porn: [/(porn|xxx|bokep|hentai)/, /(^|[.-])sex([.-]|\d|tube|video)/],
+  gambling: [
+    /(slot|togel|toto|casino|gacor|maxwin|judol|sbobet|sbotop|dewaslot)\d*/,
+    /(^|[.-])(judi|bet|mpo|pkv)([.-]|\d)/,
+    /(poker|bandar)(qq|online|\d)/,
+  ],
+  porn: [
+    /(porn|xxx|bokep|hentai|xvideos|xnxx|xhamster)/,
+    /(^|[.-])sex([.-]|\d|tube|video|cam)/,
+  ],
 };
 
 const PATH_PATTERNS: Record<ContentCategory, RegExp> = {
-  gambling: /(slot-?gacor|judi-?online|togel|maxwin|rtp-?(live|slot))/,
-  porn: /(bokep|porn|xxx-?video)/,
+  gambling: /(slot-?gacor|judi-?online|judol|togel|maxwin|rtp-?(live|slot|gacor)|sbobet|mix-?parlay)/,
+  porn: /(bokep|porn|xxx-?video|nonton-?bokep)/,
 };
 
 export function urlScore(url: string, category: ContentCategory): number {

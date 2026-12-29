@@ -12,6 +12,12 @@ export interface Settings {
   pin: { salt: string; hash: string } | null;
 }
 
+export interface Stats {
+  adsBlocked: number;
+  popupsBlocked: number;
+  pagesBlocked: number;
+}
+
 export interface PageSignals {
   url: string;
   title: string;

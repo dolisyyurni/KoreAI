@@ -1,10 +1,15 @@
 import { normalizeDomain } from "../../shared/domain";
 import { checkPin, createPin } from "../../shared/pin";
-import { getSettings, saveSettings } from "../../shared/storage";
+import { getSettings, resetStats, saveSettings } from "../../shared/storage";
 import type { Sensitivity, Settings } from "../../shared/types";
 
 const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
-const status = (text: string) => { $("status").textContent = text; };
+
+const status = (text: string, isError = false) => {
+  const el = $("status");
+  el.textContent = text;
+  el.classList.toggle("error", isError);
+};
 
 async function save(patch: Partial<Settings>): Promise<void> {
   await saveSettings(patch);
@@ -34,17 +39,27 @@ $("saveList").addEventListener("click", () => {
 
 $("savePin").addEventListener("click", async () => {
   const pin = $("newPin").value;
-  if (pin.length < 4) return status("PIN must be at least 4 characters.");
+  if (pin.length < 4) return status("PIN must be at least 4 characters.", true);
   await save({ pin: await createPin(pin) });
   $("newPin").value = "";
 });
+
 $("removePin").addEventListener("click", () => void save({ pin: null }));
+
+$("resetStats").addEventListener("click", async () => {
+  await resetStats();
+  status("Counters reset.");
+});
 
 $<HTMLFormElement>("lock").addEventListener("submit", async (e) => {
   e.preventDefault();
   const s = await getSettings();
-  if (await checkPin($("unlockPin").value, s.pin)) { status(""); open(s); }
-  else status("Incorrect PIN.");
+  if (await checkPin($("unlockPin").value, s.pin)) {
+    status("");
+    open(s);
+  } else {
+    status("Incorrect PIN.", true);
+  }
 });
 
 void getSettings().then((s) => (s.pin ? ($("lock").hidden = false) : open(s)));

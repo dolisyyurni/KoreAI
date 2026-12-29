@@ -14,6 +14,7 @@ const copyStatic = (): Plugin => ({
     mkdirSync(r("dist/content"), { recursive: true });
     copyFileSync(r("manifest.json"), r("dist/manifest.json"));
     copyFileSync(r("src/content/blur.css"), r("dist/content/blur.css"));
+    copyFileSync(r("src/content/adblock.css"), r("dist/content/adblock.css"));
   },
 });
 
@@ -27,8 +28,23 @@ export default defineConfig(({ mode }) => {
         lib: {
           entry: r("src/content/page-analyzer.ts"),
           formats: ["iife"],
-          name: "BrowsingProtection",
+          name: "KoreAI",
           fileName: () => "content.js",
+        },
+      },
+    };
+  }
+  if (mode === "guard") {
+    return {
+      publicDir: false,
+      build: {
+        outDir: "dist",
+        emptyOutDir: false,
+        lib: {
+          entry: r("src/content/popup-guard.ts"),
+          formats: ["iife"],
+          name: "KoreAIGuard",
+          fileName: () => "popup-guard.js",
         },
       },
     };

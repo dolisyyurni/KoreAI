@@ -3,17 +3,31 @@ import { matchesDomain } from "../shared/domain";
 import type { Request, TextResponse } from "../shared/messages";
 import { getSettings, onSettingsChanged } from "../shared/storage";
 import type { ContentCategory, PageSignals, Settings } from "../shared/types";
+import { createAdBlocker } from "./ad-blocker";
 import { observeDom } from "./dom-observer";
 import { createImageScanner } from "./image-scanner";
 
 const TEXT_EXEMPT = /(^|\.)(google\.(com|co\.id)|bing\.com|duckduckgo\.com|wikipedia\.org)$/;
 
 let stop: (() => void) | null = null;
+let adsActive = false;
+
+window.addEventListener("message", (e: MessageEvent) => {
+  if (!adsActive || e.source !== window) return;
+  if ((e.data as { __koreai?: string } | null)?.__koreai === "popup-blocked") {
+    const msg: Request = { type: "stats-hit", kind: "popups", count: 1 };
+    void chrome.runtime.sendMessage(msg).catch(() => {});
+  }
+});
 
 function pageHosts(): string[] {
   const hosts = [location.hostname];
   const top = location.ancestorOrigins?.[location.ancestorOrigins.length - 1];
-  if (top && top !== "null") hosts.push(new URL(top).hostname);
+  if (top && top !== "null") {
+    try {
+      hosts.push(new URL(top).hostname);
+    } catch {}
+  }
   return hosts;
 }
 
@@ -50,10 +64,18 @@ function start(s: Settings): void {
   const root = document.documentElement;
   const on = s.enabled && !pageHosts().some((h) => matchesDomain(h, s.allowlist));
   const images = on && s.categories.porn && s.imageAI;
+  adsActive = on && s.categories.ads;
   root.setAttribute("data-bp-images", images ? "on" : "off");
+  root.setAttribute("data-koreai-ads", adsActive ? "on" : "off");
   if (!on) return;
 
   const scanner = images ? createImageScanner(s.sensitivity) : null;
+  const adBlocker = adsActive
+    ? createAdBlocker((count) => {
+        const msg: Request = { type: "stats-hit", kind: "ads", count };
+        void chrome.runtime.sendMessage(msg).catch(() => {});
+      })
+    : null;
   const active = (["porn", "gambling"] as const).filter((c) => s.categories[c]);
   const textCheck = window === top && active.length > 0 && !TEXT_EXEMPT.test(location.hostname);
 
@@ -67,16 +89,34 @@ function start(s: Settings): void {
   };
 
   const stopDom = observeDom({
-    added: (el) => scanner?.scan(el),
+    added: (el) => {
+      adBlocker?.scan(el);
+      scanner?.scan(el);
+    },
     srcChanged: (img) => scanner?.rescan(img),
-    changed: () => void check(),
+    changed: () => {
+      if (document.body) adBlocker?.scan(document.body);
+      void check();
+    },
   });
 
-  const ready = () => { scanner?.scan(document); void check(); };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
-  else ready();
+  const ready = () => {
+    adBlocker?.scan(document);
+    scanner?.scan(document);
+    void check();
+  };
+  if (document.readyState === "loading") {
+    adBlocker?.scan(document);
+    document.addEventListener("DOMContentLoaded", ready, { once: true });
+  } else {
+    ready();
+  }
 
-  stop = () => { stopDom(); scanner?.stop(); };
+  stop = () => {
+    stopDom();
+    adBlocker?.stop();
+    scanner?.stop();
+  };
 }
 
 void getSettings().then(start);

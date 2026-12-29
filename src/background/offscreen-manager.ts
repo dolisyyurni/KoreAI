@@ -10,7 +10,7 @@ async function ensureOffscreen(): Promise<void> {
     .createDocument({
       url: PATH,
       reasons: ["WORKERS"],
-      justification: "Menjalankan model AI lokal untuk memeriksa gambar dan teks.",
+      justification: "Run local on-device AI models to analyze images and text.",
     })
     .finally(() => { creating = null; });
   await creating;

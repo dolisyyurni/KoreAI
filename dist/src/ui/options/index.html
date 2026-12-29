@@ -2,38 +2,103 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Settings - Browsing Protection</title>
-    <style>body{max-width:520px;margin:0 auto}textarea{width:100%;font:inherit}</style>
-    <script type="module" crossorigin src="../../../assets/options-oTTQixNl.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/ui-0OykO2tB.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings - KoreAI</title>
+    <script type="module" crossorigin src="../../../assets/options-Car8yfCc.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/ui-Cde6gcJq.css">
   </head>
-  
   <body>
-    <h1>Settings</h1>
-    <form id="lock" class="stack" hidden>
-      <input id="unlockPin" type="password" placeholder="Enter PIN" />
-      <button>Unlock</button>
-    </form>
-    <main id="panel" hidden>
-      <h2>On-device AI</h2>
-      <label class="row">Check images <input type="checkbox" id="imageAI" /></label>
-      <label class="row">Analyze text (requires a model) <input type="checkbox" id="textAI" /></label>
-      <label class="row">Sensitivity
-        <select id="sensitivity">
-          <option value="low">Low</option>
-          <option value="normal">Normal</option>
-          <option value="strict">Strict</option>
-        </select>
-      </label>
-      <h2>Allowed sites</h2>
-      <textarea id="allowlist" rows="6" placeholder="one domain per line"></textarea>
-      <button id="saveList">Save list</button>
-      <h2>PIN</h2>
-      <p class="note">The PIN is a deterrent. The extension can still be removed through Chrome.</p>
-      <input id="newPin" type="password" placeholder="New PIN (min. 4 characters)" />
-      <button id="savePin">Set PIN</button>
-      <button id="removePin">Remove PIN</button>
-    </main>
-    <p id="status" class="note" role="status"></p>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="brand-name">KoreAI</span>
+        </div>
+        <span class="page-subtitle">Settings</span>
+      </header>
+
+      <form id="lock" class="settings-section" hidden>
+        <h2 class="section-label">Locked</h2>
+        <p class="note">Enter your PIN to open KoreAI settings.</p>
+        <input id="unlockPin" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="off" />
+        <div class="btn-row">
+          <button class="primary" type="submit">Unlock</button>
+        </div>
+      </form>
+
+      <main id="panel" hidden>
+        <section class="settings-section">
+          <h2 class="section-label">Detection</h2>
+          <div class="option-row">
+            <div>
+              <div class="option-title">Image scanning</div>
+              <div class="option-desc">Blur and classify images locally on your device.</div>
+            </div>
+            <label class="switch" aria-label="Image scanning">
+              <input type="checkbox" id="imageAI" />
+              <span class="track"></span>
+              <span class="thumb"></span>
+            </label>
+          </div>
+          <div class="option-row">
+            <div>
+              <div class="option-title">Text analysis</div>
+              <div class="option-desc">Run local text classification when a model is installed.</div>
+            </div>
+            <label class="switch" aria-label="Text analysis">
+              <input type="checkbox" id="textAI" />
+              <span class="track"></span>
+              <span class="thumb"></span>
+            </label>
+          </div>
+          <div class="option-row">
+            <div>
+              <div class="option-title">Sensitivity</div>
+              <div class="option-desc">Higher levels filter borderline content more strictly.</div>
+            </div>
+            <select id="sensitivity">
+              <option value="low">Low</option>
+              <option value="normal">Normal</option>
+              <option value="strict">Strict</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2 class="section-label">Allowed sites</h2>
+          <p class="note">One domain per line. Protection is skipped on listed sites.</p>
+          <textarea id="allowlist" rows="6" placeholder="example.com"></textarea>
+          <div class="btn-row">
+            <button id="saveList" class="primary" type="button">Save list</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2 class="section-label">PIN lock</h2>
+          <p class="note">Helps prevent accidental changes. The extension can still be removed in Chrome.</p>
+          <input id="newPin" type="password" inputmode="numeric" placeholder="New PIN (min. 4 characters)" autocomplete="off" />
+          <div class="btn-row">
+            <button id="savePin" class="primary" type="button">Set PIN</button>
+            <button id="removePin" class="danger" type="button">Remove PIN</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2 class="section-label">Statistics</h2>
+          <p class="note">Clear local counters for blocked ads, popups, and pages.</p>
+          <div class="btn-row">
+            <button id="resetStats" type="button">Reset counters</button>
+          </div>
+        </section>
+      </main>
+
+      <p id="status" class="page-feedback" role="status"></p>
+    </div>
+
   </body>
 </html>

@@ -3,20 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page blocked</title>
+    <title>Blocked - KoreAI</title>
     <link rel="stylesheet" href="../ui.css" />
-    <style>
-      body { min-height: 90vh; display: grid; place-content: center; justify-items: center; text-align: center; }
-      .shield { font-size: 56px; }
-      h1 { font-size: 24px; }
-    </style>
   </head>
   <body>
-    <div class="shield" aria-hidden="true">🛡️</div>
-    <h1>This page is blocked</h1>
-    <p id="reason"></p>
-    <p class="note">If you think this is a mistake, add the site to the allowlist in Settings.</p>
-    <p><button id="back">Back</button> <button id="options">Settings</button></p>
+    <main class="blocked-shell">
+      <div class="blocked-panel">
+        <div class="blocked-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <line x1="9" y1="9" x2="15" y2="15" />
+            <line x1="15" y1="9" x2="9" y2="15" />
+          </svg>
+          <span>Blocked by KoreAI</span>
+        </div>
+        <h1 class="blocked-title">Access denied</h1>
+        <p id="reason" class="blocked-reason"></p>
+        <p class="note">If this was blocked by mistake, add the domain to Allowed sites in Settings.</p>
+        <div class="blocked-actions">
+          <button id="back" class="primary" type="button">Go back</button>
+          <button id="options" type="button">Settings</button>
+        </div>
+      </div>
+    </main>
     <script type="module" src="./blocked.ts"></script>
   </body>
 </html>

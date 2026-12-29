@@ -2,28 +2,113 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Browsing Protection</title>
-    <style>body{width:280px}</style>
-    <script type="module" crossorigin src="../../../assets/popup-DACUbJkk.js"></script>
-    <link rel="stylesheet" crossorigin href="../../../assets/ui-0OykO2tB.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KoreAI</title>
+    <script type="module" crossorigin src="../../../assets/popup-NkEFOPnS.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/ui-Cde6gcJq.css">
   </head>
-
   <body>
-    <h1>Browsing Protection</h1>
-    <input id="pin" type="password" inputmode="numeric" placeholder="PIN (to disable)" hidden />
-    <label class="row main">Protection enabled <input type="checkbox" id="enabled" /></label>
-    <div id="categories">
-      <label class="row">Block pornography <input type="checkbox" id="porn" /></label>
-      <label class="row">Block gambling <input type="checkbox" id="gambling" /></label>
-      <label class="row">Block ads <input type="checkbox" id="ads" /></label>
-    </div>
+    <div class="popup-shell">
+      <header class="popup-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="brand-name">KoreAI</span>
+        </div>
+        <button id="options" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </header>
 
-    <div class="stack">
-      <button id="allow" hidden></button>
-      <button id="options">Settings</button>
-      <div id="status" class="note" role="status"></div>
-      <div class="note">All analysis runs on this device.</div>
+      <section class="status-band">
+        <div class="status-left">
+          <div id="statusLine" class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusTitle">Active</span>
+          </div>
+          <div class="site-row">
+            <span id="siteHost" class="site-host">Checking tab...</span>
+            <button id="allow" class="link-btn" type="button" hidden>Allow</button>
+          </div>
+          <div id="siteNote" class="site-note"></div>
+        </div>
+        <label class="switch lg" aria-label="Toggle KoreAI protection">
+          <input type="checkbox" id="enabled" />
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </label>
+      </section>
+
+      <section class="ledger" aria-label="Blocked counts">
+        <div class="ledger-cell primary-cell">
+          <span id="statTab" class="ledger-value">0</span>
+          <span class="ledger-label">This tab</span>
+        </div>
+        <div class="ledger-cell">
+          <span id="statAds" class="ledger-value">0</span>
+          <span class="ledger-label">Ads blocked</span>
+        </div>
+        <div class="ledger-cell">
+          <span id="statPages" class="ledger-value">0</span>
+          <span class="ledger-label">Sites blocked</span>
+        </div>
+      </section>
+
+      <div id="pinWrap" class="pin-band" hidden>
+        <input id="pin" type="password" inputmode="numeric" placeholder="PIN required to disable" autocomplete="off" />
+      </div>
+
+      <div class="filters-header">Filters</div>
+      <section class="filter-list">
+        <label id="rowAds" class="filter-row">
+          <div>
+            <div class="filter-title">Ads &amp; popups</div>
+            <div class="filter-desc">Banners, overlays, popunders</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="ads" />
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </span>
+        </label>
+
+        <label id="rowGambling" class="filter-row">
+          <div>
+            <div class="filter-title">Gambling</div>
+            <div class="filter-desc">Slots, betting, promo redirects</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="gambling" />
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </span>
+        </label>
+
+        <label id="rowPorn" class="filter-row">
+          <div>
+            <div class="filter-title">Pornography</div>
+            <div class="filter-desc">Adult sites, on-device image AI</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="porn" />
+            <span class="track"></span>
+            <span class="thumb"></span>
+          </span>
+        </label>
+      </section>
+
+      <footer class="popup-footer">
+        <span>On-device analysis</span>
+        <span id="status" class="feedback" role="status"></span>
+      </footer>
     </div>
-    
+
   </body>
 </html>
