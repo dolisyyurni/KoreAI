@@ -1,0 +1,7 @@
+html:not([data-bp-images="off"]) img:not([data-bp="safe"]) {
+  filter: blur(24px) !important;
+}
+html:not([data-bp-images="off"]) img[data-bp="unsafe"] {
+  filter: blur(40px) grayscale(1) !important;
+  pointer-events: none !important;
+}
