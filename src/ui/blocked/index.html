@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Halaman diblokir</title>
+    <link rel="stylesheet" href="../ui.css" />
+    <style>
+      body { min-height: 90vh; display: grid; place-content: center; justify-items: center; text-align: center; }
+      .shield { font-size: 56px; }
+      h1 { font-size: 24px; }
+    </style>
+  </head>
+  <body>
+    <div class="shield" aria-hidden="true">🛡️</div>
+    <h1>Halaman ini diblokir</h1>
+    <p id="reason"></p>
+    <p class="note">Jika menurut Anda ini keliru, tambahkan situsnya ke daftar izin di Pengaturan.</p>
+    <p><button id="back">Kembali</button> <button id="options">Pengaturan</button></p>
+    <script type="module" src="./blocked.ts"></script>
+  </body>
+</html>
