@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pengaturan - Browsing Protection</title>
+    <style>body{max-width:520px;margin:0 auto}textarea{width:100%;font:inherit}</style>
+    <script type="module" crossorigin src="../../../assets/options-DFHiifPF.js"></script>
+    <link rel="stylesheet" crossorigin href="../../../assets/ui-0OykO2tB.css">
+  </head>
+  
+  <body>
+    <h1>Pengaturan</h1>
+    <form id="lock" class="stack" hidden>
+      <input id="unlockPin" type="password" placeholder="Masukkan PIN" />
+      <button>Buka</button>
+    </form>
+    <main id="panel" hidden>
+      <h2>AI di perangkat</h2>
+      <label class="row">Periksa gambar <input type="checkbox" id="imageAI" /></label>
+      <label class="row">Analisis teks (butuh model) <input type="checkbox" id="textAI" /></label>
+      <label class="row">Sensitivitas
+        <select id="sensitivity">
+          <option value="low">Rendah</option>
+          <option value="normal">Normal</option>
+          <option value="strict">Ketat</option>
+        </select>
+      </label>
+      <h2>Situs yang diizinkan</h2>
+      <textarea id="allowlist" rows="6" placeholder="satu domain per baris"></textarea>
+      <button id="saveList">Simpan daftar</button>
+      <h2>PIN</h2>
+      <p class="note">PIN hanya penghambat; ekstensi tetap bisa dihapus lewat Chrome.</p>
+      <input id="newPin" type="password" placeholder="PIN baru (min. 4 karakter)" />
+      <button id="savePin">Pasang PIN</button>
+      <button id="removePin">Hapus PIN</button>
+    </main>
+    <p id="status" class="note" role="status"></p>
+  </body>
+</html>

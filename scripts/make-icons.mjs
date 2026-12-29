@@ -90,7 +90,7 @@ function png(size) {
 }
 
 mkdirSync("public/icons", { recursive: true });
-for (const size of [128]) {
+for (const size of [16, 32, 48, 128]) {
   writeFileSync(`public/icons/icon${size}.png`, png(size));
 }
 
