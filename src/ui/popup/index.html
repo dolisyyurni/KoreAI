@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Browsing Protection</title>
@@ -9,19 +9,19 @@
 
   <body>
     <h1>Browsing Protection</h1>
-    <input id="pin" type="password" inputmode="numeric" placeholder="PIN (untuk menonaktifkan)" hidden />
-    <label class="row main">Perlindungan aktif <input type="checkbox" id="enabled" /></label>
+    <input id="pin" type="password" inputmode="numeric" placeholder="PIN (to disable)" hidden />
+    <label class="row main">Protection enabled <input type="checkbox" id="enabled" /></label>
     <div id="categories">
-      <label class="row">Blokir pornografi <input type="checkbox" id="porn" /></label>
-      <label class="row">Blokir judi <input type="checkbox" id="gambling" /></label>
-      <label class="row">Blokir iklan <input type="checkbox" id="ads" /></label>
+      <label class="row">Block pornography <input type="checkbox" id="porn" /></label>
+      <label class="row">Block gambling <input type="checkbox" id="gambling" /></label>
+      <label class="row">Block ads <input type="checkbox" id="ads" /></label>
     </div>
 
     <div class="stack">
       <button id="allow" hidden></button>
-      <button id="options">Pengaturan</button>
+      <button id="options">Settings</button>
       <div id="status" class="note" role="status"></div>
-      <div class="note">Semua analisis berjalan di perangkat ini.</div>
+      <div class="note">All analysis runs on this device.</div>
     </div>
     
     <script type="module" src="./popup.ts"></script>

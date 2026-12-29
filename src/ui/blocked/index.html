@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Halaman diblokir</title>
+    <title>Page blocked</title>
     <link rel="stylesheet" href="../ui.css" />
     <style>
       body { min-height: 90vh; display: grid; place-content: center; justify-items: center; text-align: center; }
@@ -13,10 +13,10 @@
   </head>
   <body>
     <div class="shield" aria-hidden="true">🛡️</div>
-    <h1>Halaman ini diblokir</h1>
+    <h1>This page is blocked</h1>
     <p id="reason"></p>
-    <p class="note">Jika menurut Anda ini keliru, tambahkan situsnya ke daftar izin di Pengaturan.</p>
-    <p><button id="back">Kembali</button> <button id="options">Pengaturan</button></p>
+    <p class="note">If you think this is a mistake, add the site to the allowlist in Settings.</p>
+    <p><button id="back">Back</button> <button id="options">Settings</button></p>
     <script type="module" src="./blocked.ts"></script>
   </body>
 </html>

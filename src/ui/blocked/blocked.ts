@@ -1,9 +1,9 @@
 const REASONS: Record<string, string> = {
-  porn: "Terdeteksi sebagai konten pornografi.",
-  gambling: "Terdeteksi sebagai situs atau konten judi.",
+  porn: "Detected as pornographic content.",
+  gambling: "Detected as a gambling site or content.",
 };
 const category = new URLSearchParams(location.search).get("cat") ?? "";
-document.getElementById("reason")!.textContent = REASONS[category] ?? "Konten ini difilter.";
+document.getElementById("reason")!.textContent = REASONS[category] ?? "This content has been filtered.";
 
 document.getElementById("back")!.addEventListener("click", () => {
   const steps = new URLSearchParams(location.search).get("via") === "content" ? 2 : 1;

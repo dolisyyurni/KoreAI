@@ -17,18 +17,18 @@ function render(s: Settings): void {
   const allow = $<HTMLButtonElement>("allow");
   allow.hidden = !host;
   if (host) {
-    allow.textContent = matchesDomain(host, s.allowlist) ? `Lindungi lagi ${host}` : `Izinkan ${host}`;
+    allow.textContent = matchesDomain(host, s.allowlist) ? `Protect again ${host}` : `Allow ${host}`;
   }
 }
 
 async function change(patch: (s: Settings) => Partial<Settings>, weakens: boolean): Promise<void> {
   const s = await getSettings();
   if (weakens && !(await checkPin($("pin").value, s.pin))) {
-    $("status").textContent = "PIN salah.";
+    $("status").textContent = "Incorrect PIN.";
     return render(s);
   }
   render(await saveSettings(patch(s)));
-  $("status").textContent = "Tersimpan. Muat ulang halaman jika perlu.";
+  $("status").textContent = "Saved. Reload the page if needed.";
 }
 
 $("enabled").addEventListener("change", () => {

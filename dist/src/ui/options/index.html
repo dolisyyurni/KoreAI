@@ -1,38 +1,38 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Pengaturan - Browsing Protection</title>
+    <title>Settings - Browsing Protection</title>
     <style>body{max-width:520px;margin:0 auto}textarea{width:100%;font:inherit}</style>
-    <script type="module" crossorigin src="../../../assets/options-DFHiifPF.js"></script>
+    <script type="module" crossorigin src="../../../assets/options-oTTQixNl.js"></script>
     <link rel="stylesheet" crossorigin href="../../../assets/ui-0OykO2tB.css">
   </head>
   
   <body>
-    <h1>Pengaturan</h1>
+    <h1>Settings</h1>
     <form id="lock" class="stack" hidden>
-      <input id="unlockPin" type="password" placeholder="Masukkan PIN" />
-      <button>Buka</button>
+      <input id="unlockPin" type="password" placeholder="Enter PIN" />
+      <button>Unlock</button>
     </form>
     <main id="panel" hidden>
-      <h2>AI di perangkat</h2>
-      <label class="row">Periksa gambar <input type="checkbox" id="imageAI" /></label>
-      <label class="row">Analisis teks (butuh model) <input type="checkbox" id="textAI" /></label>
-      <label class="row">Sensitivitas
+      <h2>On-device AI</h2>
+      <label class="row">Check images <input type="checkbox" id="imageAI" /></label>
+      <label class="row">Analyze text (requires a model) <input type="checkbox" id="textAI" /></label>
+      <label class="row">Sensitivity
         <select id="sensitivity">
-          <option value="low">Rendah</option>
+          <option value="low">Low</option>
           <option value="normal">Normal</option>
-          <option value="strict">Ketat</option>
+          <option value="strict">Strict</option>
         </select>
       </label>
-      <h2>Situs yang diizinkan</h2>
-      <textarea id="allowlist" rows="6" placeholder="satu domain per baris"></textarea>
-      <button id="saveList">Simpan daftar</button>
+      <h2>Allowed sites</h2>
+      <textarea id="allowlist" rows="6" placeholder="one domain per line"></textarea>
+      <button id="saveList">Save list</button>
       <h2>PIN</h2>
-      <p class="note">PIN hanya penghambat; ekstensi tetap bisa dihapus lewat Chrome.</p>
-      <input id="newPin" type="password" placeholder="PIN baru (min. 4 karakter)" />
-      <button id="savePin">Pasang PIN</button>
-      <button id="removePin">Hapus PIN</button>
+      <p class="note">The PIN is a deterrent. The extension can still be removed through Chrome.</p>
+      <input id="newPin" type="password" placeholder="New PIN (min. 4 characters)" />
+      <button id="savePin">Set PIN</button>
+      <button id="removePin">Remove PIN</button>
     </main>
     <p id="status" class="note" role="status"></p>
   </body>

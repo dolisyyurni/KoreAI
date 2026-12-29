@@ -8,7 +8,7 @@ const status = (text: string) => { $("status").textContent = text; };
 
 async function save(patch: Partial<Settings>): Promise<void> {
   await saveSettings(patch);
-  status("Tersimpan.");
+  status("Saved.");
 }
 
 function open(s: Settings): void {
@@ -34,7 +34,7 @@ $("saveList").addEventListener("click", () => {
 
 $("savePin").addEventListener("click", async () => {
   const pin = $("newPin").value;
-  if (pin.length < 4) return status("PIN minimal 4 karakter.");
+  if (pin.length < 4) return status("PIN must be at least 4 characters.");
   await save({ pin: await createPin(pin) });
   $("newPin").value = "";
 });
@@ -44,7 +44,7 @@ $<HTMLFormElement>("lock").addEventListener("submit", async (e) => {
   e.preventDefault();
   const s = await getSettings();
   if (await checkPin($("unlockPin").value, s.pin)) { status(""); open(s); }
-  else status("PIN salah.");
+  else status("Incorrect PIN.");
 });
 
 void getSettings().then((s) => (s.pin ? ($("lock").hidden = false) : open(s)));
