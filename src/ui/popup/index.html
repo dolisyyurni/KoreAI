@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Browsing Protection</title>
+    <link rel="stylesheet" href="../ui.css" />
+    <style>body { width: 280px; }</style>
+  </head>
+
+  <body>
+    <h1>Browsing Protection</h1>
+    <input id="pin" type="password" inputmode="numeric" placeholder="PIN (untuk menonaktifkan)" hidden />
+    <label class="row main">Perlindungan aktif <input type="checkbox" id="enabled" /></label>
+    <div id="categories">
+      <label class="row">Blokir pornografi <input type="checkbox" id="porn" /></label>
+      <label class="row">Blokir judi <input type="checkbox" id="gambling" /></label>
+      <label class="row">Blokir iklan <input type="checkbox" id="ads" /></label>
+    </div>
+
+    <div class="stack">
+      <button id="allow" hidden></button>
+      <button id="options">Pengaturan</button>
+      <div id="status" class="note" role="status"></div>
+      <div class="note">Semua analisis berjalan di perangkat ini.</div>
+    </div>
+    
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
